@@ -31,7 +31,6 @@ jobs:
       fail-fast: false
       matrix:
         os:
-        - macos-15
         - windows-2022
         python-version:
         - '3.11'
