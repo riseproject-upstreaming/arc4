@@ -4,6 +4,7 @@ on:
   push:
     tags:
     - '*.*.*'
+  pull_request:
   workflow_dispatch:
     inputs:
       dry-run:
@@ -103,7 +104,7 @@ jobs:
         name: arc4-wheels-manylinux-riscv64-${{ matrix.python-version }}
         path: wheelhouse/arc4-*-manylinux*.whl
   deploy:
-    if: ${{ github.event_name == 'push' || github.event.inputs.dry-run != 'true' }}
+    if: ${{ github.event_name != 'pull_request' && (github.event_name == 'push' || github.event.inputs.dry-run != 'true') }}
     needs:
     - build-sdist
     - build-wheels
